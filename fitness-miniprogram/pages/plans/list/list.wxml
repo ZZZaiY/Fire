@@ -1,0 +1,38 @@
+<view class="container container-safe">
+  <view class="intro">
+    <view class="intro-title">为你推荐的方案</view>
+    <view class="intro-desc">依据最近一次体测的薄弱项匹配，优先级由高到低排列</view>
+  </view>
+
+  <block wx:for="{{plans}}" wx:key="id">
+    <view class="plan-card" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="plan-top">
+        <view class="plan-tag" style="background: {{item.theme.bg}}; color: {{item.theme.color}}">{{item.targetTag}}</view>
+        <view class="plan-priority" wx:if="{{item.priority === 1}}">优先推荐</view>
+      </view>
+
+      <view class="plan-title">{{item.title}}</view>
+
+      <view class="plan-meta">
+        <text>强度 {{item.intensity}}</text>
+        <text wx:if="{{item.durationMin}}">每次约 {{item.durationMin}} 分钟</text>
+        <text wx:if="{{item.weeklyPlan.length}}">每周 {{item.weeklyPlan.length}} 个训练日</text>
+      </view>
+
+      <view class="plan-reason" wx:if="{{item.reason}}">{{item.reason}}</view>
+
+      <view class="plan-foot">
+        <view class="plan-days" wx:if="{{item.weeklyPlan.length}}">
+          <text class="day-dot" wx:for="{{item.weeklyPlan}}" wx:for-item="day" wx:key="day">{{day.dayName}}</text>
+        </view>
+        <view class="plan-link">查看详情 →</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{!loading && !plans.length}}">
+    <view class="empty-icon"></view>
+    <view>暂无推荐方案</view>
+    <view class="text-muted">完成一次体测后即可获得匹配方案</view>
+  </view>
+</view>

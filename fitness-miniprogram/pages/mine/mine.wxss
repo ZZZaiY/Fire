@@ -1,0 +1,101 @@
+.profile {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 8rpx 34rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #2fc08b, #157a58);
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 24rpx rgba(31, 158, 114, 0.24);
+}
+
+.profile-main {
+  margin-left: 26rpx;
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.profile-meta {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8a96a3;
+}
+
+.stat-card {
+  display: flex;
+  padding: 28rpx 16rpx;
+}
+
+.stat-cell {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: #1f9e72;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-text {
+  font-size: 24rpx;
+  line-height: 2.2;
+}
+
+.stat-label {
+  font-size: 21rpx;
+  color: #8a96a3;
+}
+
+.menu-card {
+  padding: 0 28rpx;
+}
+
+.about-card {
+  padding: 24rpx 28rpx;
+}
+
+.about-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  font-size: 25rpx;
+  color: #5b6672;
+}
+
+.about-value {
+  color: #1a1f24;
+}
+
+.about-desc {
+  justify-content: center;
+  font-size: 22rpx;
+  color: #a5b0bb;
+  padding-top: 16rpx;
+}
+
+.pwd-tip {
+  margin-top: 18rpx;
+  font-size: 21rpx;
+  color: #a5b0bb;
+  line-height: 1.6;
+}
+
+.btn-plain {
+  margin-top: 8rpx;
+}

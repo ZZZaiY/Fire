@@ -1,0 +1,57 @@
+<view class="container container-safe" wx:if="{{plan}}">
+  <view class="hero">
+    <view class="hero-tags">
+      <view class="hero-tag" style="background: {{plan.theme.bg}}; color: {{plan.theme.color}}">{{plan.targetTag}}</view>
+      <view class="hero-priority" wx:if="{{plan.priority === 1}}">优先推荐</view>
+    </view>
+    <view class="hero-title">{{plan.title}}</view>
+    <view class="hero-meta">
+      <view class="meta-item">
+        <view class="meta-value">{{plan.intensity}}</view>
+        <view class="meta-label">训练强度</view>
+      </view>
+      <view class="meta-item">
+        <view class="meta-value">{{plan.durationMin || '--'}}<text class="meta-unit"> 分钟</text></view>
+        <view class="meta-label">每次时长</view>
+      </view>
+      <view class="meta-item">
+        <view class="meta-value">{{plan.weeklyPlan.length}}<text class="meta-unit"> 天</text></view>
+        <view class="meta-label">每周训练</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{plan.tips}}">
+    <view class="card-title"><text>训练提示</text></view>
+    <view class="tips">{{plan.tips}}</view>
+  </view>
+
+  <view class="card" wx:if="{{plan.weeklyPlan.length}}">
+    <view class="card-title">
+      <text>每周安排</text>
+      <text class="more">点击打卡记录训练</text>
+    </view>
+    <view class="week-day" wx:for="{{plan.weeklyPlan}}" wx:key="day">
+      <view class="day-head">
+        <view class="day-name">{{item.dayName}}</view>
+        <view class="day-title">{{item.title}}</view>
+      </view>
+      <view class="exercise" wx:for="{{item.items}}" wx:for-item="ex" wx:key="name">
+        <view class="ex-name">{{ex.name}}</view>
+        <view class="ex-meta">
+          <text wx:if="{{ex.sets}}">{{ex.sets}}</text>
+          <text wx:if="{{ex.duration}}">{{ex.duration}} 分钟</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!plan.weeklyPlan.length}}">该方案暂无详细训练安排</view>
+
+  <button class="btn btn-primary btn-block" bindtap="goClock">立即打卡</button>
+</view>
+
+<view class="empty" wx:if="{{!plan && !loading}}">
+  <view class="empty-icon"></view>
+  <view>方案不存在或已下架</view>
+</view>

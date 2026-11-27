@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fitness.mapper.StatMapper">
+
+    <!-- 最近一个有成绩数据的学年 -->
+    <select id="selectLatestSchoolYear" resultType="java.lang.String">
+        SELECT MAX(school_year) FROM t_fitness_record
+    </select>
+
+    <!-- 全校概览：按学年统计，等级口径与评分标准一致（优秀/良好/及格/不及格） -->
+    <select id="selectOverview" resultType="com.fitness.vo.OverviewVO">
+        SELECT
+            #{schoolYear}                                   AS schoolYear,
+            COUNT(*)                                        AS recordCount,
+            COUNT(DISTINCT class_name)                      AS classCount,
+            COUNT(DISTINCT college)                         AS collegeCount,
+            ROUND(AVG(total_score), 1)                      AS avgScore,
+            MAX(total_score)                                AS maxScore,
+            MIN(total_score)                                AS minScore,
+            SUM(CASE WHEN grade_level = '优秀' THEN 1 ELSE 0 END) AS excellentCount,
+            SUM(CASE WHEN grade_level = '良好' THEN 1 ELSE 0 END) AS goodCount,
+            SUM(CASE WHEN grade_level = '及格' THEN 1 ELSE 0 END) AS passCount,
+            SUM(CASE WHEN grade_level = '不及格' THEN 1 ELSE 0 END) AS failCount
+        FROM t_fitness_record
+        WHERE school_year = #{schoolYear}
+    </select>
+
+    <!-- 学生总数（t_student 全量） -->
+    <select id="selectStudentTotal" resultType="long">
+        SELECT COUNT(*) FROM t_student
+    </select>
+
+    <!-- 该学年已体测学生数（不同 student_id） -->
+    <select id="selectTestedCount" resultType="long">
+        SELECT COUNT(DISTINCT student_id)
+        FROM t_fitness_record
+        WHERE school_year = #{schoolYear}
+    </select>
+
+    <!--
+      成绩等级分布：按 grade_level 直接 COUNT，不重算。
+      同一学生同一学年可能有多条成绩（学期 1/2），取最新一条（MAX(id)）按学生去重，
+      保证四档之和 = testedCount。
+    -->
+    <select id="selectLevelDistribution" resultType="com.fitness.vo.LevelDistributionVO">
+        SELECT
+            SUM(CASE WHEN r.grade_level = '优秀' THEN 1 ELSE 0 END)   AS excellent,
+            SUM(CASE WHEN r.grade_level = '良好' THEN 1 ELSE 0 END)   AS good,
+            SUM(CASE WHEN r.grade_level = '及格' THEN 1 ELSE 0 END)   AS pass,
+            SUM(CASE WHEN r.grade_level = '不及格' THEN 1 ELSE 0 END) AS fail
+        FROM t_fitness_record r
+        INNER JOIN (
+            SELECT student_id, MAX(id) AS max_id
+            FROM t_fitness_record
+            WHERE school_year = #{schoolYear}
+            GROUP BY student_id
+        ) latest ON latest.max_id = r.id
+    </select>
+
+    <!-- 班级统计：按快照 class_name + college 分组，平均分降序 -->
+    <select id="selectClassStats" resultType="com.fitness.vo.ClassStatVO">
+        SELECT
+            class_name                                 AS className,
+            college                                    AS college,
+            COUNT(DISTINCT student_id)                 AS studentCount,
+            COUNT(*)                                   AS recordCount,
+            ROUND(AVG(total_score), 1)                 AS avgScore,
+            MAX(total_score)                           AS maxScore,
+            MIN(total_score)                           AS minScore,
+            SUM(CASE WHEN grade_level = '优秀' THEN 1 ELSE 0 END) AS excellentCount,
+            SUM(CASE WHEN grade_level = '良好' THEN 1 ELSE 0 END) AS goodCount,
+            SUM(CASE WHEN grade_level = '及格' THEN 1 ELSE 0 END) AS passCount,
+            SUM(CASE WHEN grade_level = '不及格' THEN 1 ELSE 0 END) AS failCount
+        FROM t_fitness_record
+        WHERE school_year = #{schoolYear}
+        GROUP BY class_name, college
+        ORDER BY avgScore DESC
+    </select>
+
+    <!-- 年级统计：按快照 grade 分组，平均分降序 -->
+    <select id="selectGradeStats" resultType="com.fitness.vo.GradeStatVO">
+        SELECT
+            grade                                      AS grade,
+            COUNT(DISTINCT student_id)                 AS studentCount,
+            COUNT(*)                                   AS recordCount,
+            ROUND(AVG(total_score), 1)                 AS avgScore,
+            MAX(total_score)                           AS maxScore,
+            MIN(total_score)                           AS minScore,
+            SUM(CASE WHEN grade_level = '优秀' THEN 1 ELSE 0 END) AS excellentCount,
+            SUM(CASE WHEN grade_level = '良好' THEN 1 ELSE 0 END) AS goodCount,
+            SUM(CASE WHEN grade_level = '及格' THEN 1 ELSE 0 END) AS passCount,
+            SUM(CASE WHEN grade_level = '不及格' THEN 1 ELSE 0 END) AS failCount
+        FROM t_fitness_record
+        WHERE school_year = #{schoolYear}
+        GROUP BY grade
+        ORDER BY avgScore DESC
+    </select>
+    <!-- 年级分布：按快照 grade 分组，固定年级顺序 -->
+    <select id="selectGradeDistribution" resultType="com.fitness.vo.GradeDistributionVO">
+        SELECT
+            grade                                      AS grade,
+            COUNT(*)                                   AS count
+        FROM t_fitness_record
+        WHERE school_year = #{schoolYear}
+        GROUP BY grade
+        ORDER BY FIELD(grade, '大一', '大二', '大三', '大四'), grade
+    </select>
+
+</mapper>

@@ -1,0 +1,45 @@
+<view class="login-page">
+  <view class="hero">
+    <view class="hero-deco deco-1"></view>
+    <view class="hero-deco deco-2"></view>
+    <view class="hero-tag">STUDENT HEALTH</view>
+    <view class="hero-title">学生体测成绩</view>
+    <view class="hero-title">统计与运动指导</view>
+    <view class="hero-desc">查成绩 · 看分析 · 领方案 · 打卡坚持</view>
+  </view>
+
+  <view class="panel">
+    <block wx:if="{{!needBind}}">
+      <view class="panel-title">欢迎使用</view>
+      <view class="panel-desc">使用微信登录，绑定学号后即可查看本人全部体测数据。</view>
+      <button class="btn btn-primary btn-block login-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="handleWxLogin">
+        微信一键登录
+      </button>
+      <view class="panel-tip">登录即表示同意仅将数据用于本人查询与运动指导</view>
+    </block>
+
+    <block wx:else>
+      <view class="panel-title">绑定学生身份</view>
+      <view class="panel-desc">首次使用需核验学号与姓名，绑定成功后不可自行解绑。</view>
+
+      <view class="field">
+        <view class="field-label">学号</view>
+        <input class="input" type="number" maxlength="20" placeholder="请输入学号" value="{{studentNo}}" bindinput="onStudentNoInput" />
+      </view>
+      <view class="field">
+        <view class="field-label">姓名</view>
+        <input class="input" maxlength="20" placeholder="请输入真实姓名" value="{{name}}" bindinput="onNameInput" />
+      </view>
+
+      <button class="btn btn-primary btn-block login-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="handleBind">
+        绑定并登录
+      </button>
+      <view class="panel-tip" wx:if="{{useMock}}">演示账号：学号 2023001，姓名 张伟</view>
+    </block>
+
+    <view class="mock-tip" wx:if="{{useMock}}">
+      <text class="mock-dot"></text>
+      当前为开发模式（Mock 数据），可在 config/index.js 切换真实接口
+    </view>
+  </view>
+</view>

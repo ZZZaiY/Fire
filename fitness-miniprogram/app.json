@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/records/list/list",
+    "pages/records/detail/detail",
+    "pages/records/trend/trend",
+    "pages/analysis/analysis",
+    "pages/plans/list/list",
+    "pages/plans/detail/detail",
+    "pages/clock/clock",
+    "pages/clock/records",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "体测与运动指导",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f6f8"
+  },
+  "tabBar": {
+    "color": "#8a96a3",
+    "selectedColor": "#1f9e72",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/records/list/list",
+        "text": "成绩"
+      },
+      {
+        "pagePath": "pages/plans/list/list",
+        "text": "方案"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,62 @@
+<view class="container container-safe" wx:if="{{record}}">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="hero-term">{{record.semesterText}}</view>
+      <view class="badge {{record.levelClass}} hero-badge">{{record.level}}</view>
+    </view>
+    <view class="hero-score">{{record.totalScoreText}}<text class="hero-unit">分</text></view>
+    <view class="hero-sub">测试日期 {{record.testDate}}<text wx:if="{{record.grade}}"> · {{record.grade}}</text><text wx:if="{{record.className}}"> · {{record.className}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>身体形态</text></view>
+    <view class="body-row">
+      <view class="body-cell">
+        <view class="body-num">{{record.height}}</view>
+        <view class="body-label">身高 (cm)</view>
+      </view>
+      <view class="body-cell">
+        <view class="body-num">{{record.weight}}</view>
+        <view class="body-label">体重 (kg)</view>
+      </view>
+      <view class="body-cell">
+        <view class="body-num">{{record.bmi}}</view>
+        <view class="body-label">BMI</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>单项成绩</text>
+      <text class="more">单项满分 100</text>
+    </view>
+
+    <view class="item" wx:for="{{record.items}}" wx:key="key">
+      <view class="item-head">
+        <view class="item-name">
+          <text>{{item.name}}</text>
+          <text class="tag tag-warning" wx:if="{{item.weak}}">薄弱</text>
+        </view>
+        <view class="item-score {{item.weak ? 'text-danger' : ''}}">{{item.scoreText}}<text class="score-unit">分</text></view>
+      </view>
+      <view class="item-meta">
+        <text class="item-value">{{item.value}}<text wx:if="{{item.unit}}"> {{item.unit}}</text></text>
+        <text class="text-muted">达标线 60</text>
+      </view>
+      <view class="bar">
+        <view class="bar-inner {{item.weak ? 'bar-weak' : 'bar-ok'}}" style="width: {{item.percent}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-ghost flex-1" bindtap="goTrend">成绩趋势</button>
+    <button class="btn btn-primary flex-1" bindtap="goAnalysis">体质分析</button>
+  </view>
+</view>
+
+<view class="empty" wx:elif="{{!loading}}">
+  <view class="empty-icon"></view>
+  <view>未找到该成绩记录</view>
+</view>

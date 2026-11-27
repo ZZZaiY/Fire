@@ -1,0 +1,49 @@
+# ===========================================
+# fitness-system 根级 .gitignore（monorepo）
+# ===========================================
+
+# ---------- 通用 ----------
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 后端 fitness-server (Maven) ----------
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.pid
+hs_err_pid*
+!.mvn/wrapper/maven-wrapper.jar
+
+# ---------- 前端 fitness-web (Vue3 + Vite) ----------
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+*.tsbuildinfo
+
+# ---------- 小程序 fitness-miniprogram ----------
+miniprogram_npm/
+project.private.config.json
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------- 开发期验证脚本产物 ----------
+.gen/out/
+.gen/*.class

@@ -1,0 +1,54 @@
+<view class="container container-safe">
+  <view class="stat-card">
+    <view class="stat-head">
+      <view class="stat-title">运动打卡统计</view>
+      <view class="stat-sub" wx:if="{{stat.lastClockDate}}">最近打卡 {{stat.lastClockDate}}</view>
+    </view>
+    <view class="stat-row">
+      <view class="stat-cell">
+        <view class="stat-num">{{stat.totalDays}}</view>
+        <view class="stat-label">累计天数</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{stat.continuousDays}}</view>
+        <view class="stat-label">连续天数</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{stat.monthDays}}</view>
+        <view class="stat-label">本月天数</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num stat-small">{{stat.totalDurationText}}</view>
+        <view class="stat-label">累计时长</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="list-head">
+    <text>打卡明细</text>
+    <text class="text-muted">共 {{total}} 条</text>
+  </view>
+
+  <view class="clock-card" wx:for="{{list}}" wx:key="id">
+    <view class="date-box">
+      <view class="date-day">{{item.shortDate}}</view>
+      <view class="date-year">{{item.yearText}}</view>
+    </view>
+    <view class="clock-main">
+      <view class="clock-title">{{item.planTitle}}</view>
+      <view class="clock-meta">
+        <text>{{item.duration}} 分钟</text>
+        <text class="feeling {{item.feelingClass}}">{{item.feelingText}}</text>
+      </view>
+      <view class="clock-content" wx:if="{{item.content}}">{{item.content}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !list.length}}">
+    <view class="empty-icon"></view>
+    <view>还没有打卡记录</view>
+    <view class="text-muted">去方案详情页开始第一次打卡吧</view>
+  </view>
+
+  <view class="load-tip" wx:if="{{list.length && !hasMore}}">— 已经到底了 —</view>
+</view>

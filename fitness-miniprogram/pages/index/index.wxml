@@ -1,0 +1,106 @@
+<view class="container container-safe">
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view class="header-left">
+      <view class="greeting">{{greeting}}，{{user.name || '同学'}}</view>
+      <view class="subline">{{user.grade}}<text wx:if="{{user.className}}"> · {{user.className}}</text><text wx:if="{{user.college}}"> · {{user.college}}</text></view>
+    </view>
+    <view class="avatar">{{user.initial || '体'}}</view>
+  </view>
+
+  <!-- 最新成绩 -->
+  <view class="score-card" wx:if="{{latest}}">
+    <view class="score-card-top">
+      <view class="score-label">最新体测成绩</view>
+      <view class="score-term">{{latest.semesterText}}</view>
+    </view>
+
+    <view class="score-main">
+      <view class="score-num">{{latest.totalScoreText}}</view>
+      <view class="score-side">
+        <view class="badge {{latest.levelClass}} score-badge">{{latest.level}}</view>
+        <view class="score-delta" wx:if="{{deltaText}}">
+          <text class="{{trendUp ? 'delta-up' : 'delta-down'}}">{{deltaText}}</text>
+          <text class="delta-label">较上次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="score-bar">
+      <view class="score-bar-inner" style="width: {{latest.totalScore}}%"></view>
+    </view>
+
+    <view class="score-foot">
+      <view class="foot-item">
+        <text class="foot-label">测试日期</text>
+        <text class="foot-value">{{latest.testDate}}</text>
+      </view>
+      <view class="foot-item">
+        <text class="foot-label">薄弱项</text>
+        <text class="foot-value {{weakCount ? 'text-danger' : 'text-primary'}}">{{weakCount ? weakCount + ' 项' : '全部达标'}}</text>
+      </view>
+      <view class="foot-action" bindtap="goDetail">查看详情 ›</view>
+    </view>
+  </view>
+
+  <view class="empty-card" wx:elif="{{!loading}}">
+    <view class="empty-icon"></view>
+    <view>暂无体测成绩</view>
+    <view class="text-muted">成绩由体育老师录入后展示</view>
+  </view>
+
+  <!-- 打卡概览 -->
+  <view class="card">
+    <view class="card-title">
+      <text>运动打卡</text>
+      <text class="more" bindtap="goClockRecords">全部记录 ›</text>
+    </view>
+    <view class="stat-row">
+      <view class="stat-cell">
+        <view class="stat-num">{{stat.totalDays || 0}}</view>
+        <view class="stat-label">累计天数</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{stat.continuousDays || 0}}</view>
+        <view class="stat-label">连续天数</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{stat.monthDays || 0}}</view>
+        <view class="stat-label">本月打卡</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{stat.weekDays || 0}}</view>
+        <view class="stat-label">本周打卡</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="card">
+    <view class="card-title"><text>快捷入口</text></view>
+    <view class="grid">
+      <view class="grid-item" bindtap="goTrend">
+        <view class="grid-icon icon-green">趋势</view>
+        <view class="grid-text">成绩趋势</view>
+      </view>
+      <view class="grid-item" bindtap="goAnalysis">
+        <view class="grid-icon icon-blue">分析</view>
+        <view class="grid-text">体质分析</view>
+      </view>
+      <view class="grid-item" bindtap="goPlans">
+        <view class="grid-icon icon-orange">方案</view>
+        <view class="grid-text">运动方案</view>
+      </view>
+      <view class="grid-item" bindtap="goClock">
+        <view class="grid-icon icon-purple">打卡</view>
+        <view class="grid-text">去打卡</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康提示 -->
+  <view class="tip-card">
+    <view class="tip-title">今日运动提示</view>
+    <view class="tip-text">每次运动前热身 5~10 分钟，运动后拉伸放松；连续训练 3 天建议安排 1 天主动恢复。</view>
+  </view>
+</view>

@@ -1,0 +1,81 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: fitness-server
+  datasource:
+    url: jdbc:mysql://localhost:3306/fitness_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USERNAME:root}
+    # 本地开发请改成自己的数据库密码；生产环境用环境变量 DB_PASSWORD 注入
+    password: ${DB_PASSWORD:你的密码}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # 必须与 redis.conf 的 requirepass 完全一致；未设置 requirepass 时留空即可
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+      timeout: 3s
+  # 兼容 Spring Boot 3.4 之前仍使用 spring.redis.* 的写法（执行书 10 章模板）
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: ${REDIS_DB:0}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: always
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.fitness.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      # 硬约束：禁止开启逻辑删除
+      logic-delete-field: null
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+fitness:
+  jwt:
+    # 至少 32 字节；生产环境务必通过 JWT_SECRET 环境变量覆盖
+    secret: ${JWT_SECRET:change-me-in-production-2026-fitness-system}
+    # 7 天（毫秒）
+    expire: 604800000
+  wx:
+    # 仅通过环境变量注入，禁止写入仓库；缺省为空视为未配置
+    appid: ${WX_APPID:}
+    secret: ${WX_SECRET:}
+  standard:
+    location: classpath:standard/fitness-standard-2014.json
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
+logging:
+  level:
+    root: info
+    com.fitness: info
+    # 禁止输出 SQL 参数中的敏感信息，这里不开启 stdout 打印
+    com.fitness.mapper: warn

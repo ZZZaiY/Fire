@@ -1,0 +1,1 @@
+{"code":200,"msg":"success","data":{"total":4,"successCount":2,"failCount":2,"errors":[{"row":3,"field":"性别","message":"性别只能为 男 或 女","value":"未知"},{"row":4,"field":"学号","message":"学号已存在","value":"2023001"}],"warnings":[]}}

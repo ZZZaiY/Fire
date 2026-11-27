@@ -1,0 +1,77 @@
+<view class="container container-safe" wx:if="{{analysis}}">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="hero-label">本次体测</view>
+      <view class="badge {{analysis.levelClass}} hero-badge">{{analysis.level}}</view>
+    </view>
+    <view class="hero-score">{{analysis.totalScoreText}}<text class="hero-unit">分</text></view>
+    <view class="hero-summary">{{analysis.summary}}</view>
+  </view>
+
+  <view class="card" wx:if="{{hasChart}}">
+    <view class="card-title">
+      <text>单项能力雷达</text>
+      <text class="more">满分 100</text>
+    </view>
+    <view class="chart-wrap">
+      <ec-canvas id="radar-chart" canvas-id="radar-canvas" ec="{{ec}}"></ec-canvas>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{analysis.weakItems.length}}">
+    <view class="card-title">
+      <text>薄弱项</text>
+      <text class="more">单项低于 60 分</text>
+    </view>
+    <view class="weak-item" wx:for="{{analysis.weakItems}}" wx:key="name">
+      <view class="weak-head">
+        <view class="weak-name">
+          <text class="weak-dot"></text>
+          <text>{{item.name}}</text>
+        </view>
+        <view class="weak-score">{{item.scoreText}}<text class="weak-unit">分</text></view>
+      </view>
+      <view class="weak-bar">
+        <view class="weak-bar-inner" style="width: {{item.score}}%"></view>
+      </view>
+      <view class="weak-advice" wx:if="{{item.advice}}">{{item.advice}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{analysis.improveItems.length}}">
+    <view class="card-title">
+      <text>待提升项</text>
+      <text class="more">60 ~ 69 分</text>
+    </view>
+    <view class="improve-row">
+      <view class="improve-chip" wx:for="{{analysis.improveItems}}" wx:key="key">
+        <text>{{item.name}}</text>
+        <text class="improve-score">{{item.scoreText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{!analysis.weakItems.length}}">
+    <view class="all-pass">
+      <view class="all-pass-icon">✓</view>
+      <view class="all-pass-title">各项均已达标</view>
+      <view class="all-pass-desc">保持每周 3 次运动的节奏，推荐使用保持型综合方案。</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{analysis.suggestions.length}}">
+    <view class="card-title"><text>运动建议</text></view>
+    <view class="suggest" wx:for="{{analysis.suggestions}}" wx:key="*this">
+      <view class="suggest-index">{{index + 1}}</view>
+      <view class="suggest-text">{{item}}</view>
+    </view>
+  </view>
+
+  <button class="btn btn-primary btn-block" bindtap="goPlans">查看推荐运动方案</button>
+</view>
+
+<view class="empty" wx:if="{{!analysis && !loading}}">
+  <view class="empty-icon"></view>
+  <view>暂无分析数据</view>
+  <view class="text-muted">请先在成绩详情页选择一次体测</view>
+</view>

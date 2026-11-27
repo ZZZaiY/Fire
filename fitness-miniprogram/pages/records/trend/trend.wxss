@@ -1,0 +1,94 @@
+.chips {
+  white-space: nowrap;
+  margin-bottom: 24rpx;
+}
+
+.chip {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #5b6672;
+  font-size: 26rpx;
+  border: 1rpx solid #e9eef3;
+}
+
+.chip-active {
+  background: #1f9e72;
+  color: #ffffff;
+  border-color: #1f9e72;
+  box-shadow: 0 6rpx 16rpx rgba(31, 158, 114, 0.24);
+}
+
+.chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.chart-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.chart-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8a96a3;
+}
+
+.chart-delta {
+  text-align: right;
+}
+
+.chart-delta .delta-up {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f9e72;
+}
+
+.chart-delta .delta-down {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #e5533d;
+}
+
+.delta-label {
+  font-size: 20rpx;
+  color: #a5b0bb;
+}
+
+.chart-wrap {
+  width: 100%;
+  height: 500rpx;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f2f5f8;
+  font-size: 26rpx;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  flex: 1;
+  color: #4a5561;
+}
+
+.detail-value {
+  color: #1a1f24;
+  font-weight: 600;
+  margin-right: 16rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-level {
+  min-width: 88rpx;
+}

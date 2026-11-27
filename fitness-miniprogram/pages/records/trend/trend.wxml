@@ -1,0 +1,42 @@
+<view class="container container-safe">
+  <scroll-view class="chips" scroll-x enable-flex>
+    <view
+      wx:for="{{itemOptions}}"
+      wx:key="key"
+      class="chip {{activeKey === item.key ? 'chip-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchItem"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <view class="card chart-card" wx:if="{{hasData}}">
+    <view class="chart-head">
+      <view>
+        <view class="chart-title">{{activeName}}趋势</view>
+        <view class="chart-sub">共 {{records.length}} 次体测</view>
+      </view>
+      <view class="chart-delta" wx:if="{{deltaText}}">
+        <view class="{{deltaUp ? 'delta-up' : 'delta-down'}}">{{deltaText}}</view>
+        <view class="delta-label">较上次</view>
+      </view>
+    </view>
+    <view class="chart-wrap">
+      <ec-canvas id="trend-chart" canvas-id="trend-canvas" ec="{{ec}}"></ec-canvas>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{hasData}}">
+    <view class="card-title"><text>{{activeName}}明细</text></view>
+    <view class="detail-row" wx:for="{{detailList}}" wx:key="label">
+      <view class="detail-label">{{item.label}}</view>
+      <view class="detail-value">{{item.value}} 分</view>
+      <view class="detail-level badge {{item.levelClass}}">{{item.level}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !hasData}}">
+    <view class="empty-icon"></view>
+    <view>暂无可用于趋势分析的成绩</view>
+    <view class="text-muted">至少需要一次体测记录</view>
+  </view>
+</view>

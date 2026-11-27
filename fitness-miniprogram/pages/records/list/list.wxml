@@ -1,0 +1,36 @@
+<view class="container container-safe">
+  <view class="summary" wx:if="{{total}}">
+    <view>
+      <view class="summary-title">共 {{total}} 次体测记录</view>
+      <view class="summary-sub">点击查看单项成绩与体质分析</view>
+    </view>
+    <view class="summary-btn" bindtap="goTrend">趋势图 ›</view>
+  </view>
+
+  <block wx:for="{{list}}" wx:key="id">
+    <view class="record-card" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="record-main">
+        <view class="record-term">{{item.semesterText}}</view>
+        <view class="record-date">{{item.testDate}}<text wx:if="{{item.grade}}"> · {{item.grade}}</text></view>
+        <view class="record-meta">
+          <text wx:if="{{item.className}}">{{item.className}}</text>
+          <text wx:if="{{item.weakCount}}" class="text-danger weak-text">{{item.weakCount}} 项薄弱</text>
+          <text wx:else class="text-primary weak-text">全部达标</text>
+        </view>
+      </view>
+      <view class="record-side">
+        <view class="record-score">{{item.totalScoreText}}</view>
+        <view class="badge {{item.levelClass}}">{{item.level}}</view>
+      </view>
+      <view class="arrow"></view>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{!loading && !list.length}}">
+    <view class="empty-icon"></view>
+    <view>暂无体测成绩</view>
+    <view class="text-muted">老师录入成绩后即可查看</view>
+  </view>
+
+  <view class="load-tip" wx:if="{{list.length && !hasMore}}">— 已经到底了 —</view>
+</view>

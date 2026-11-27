@@ -1,0 +1,69 @@
+<view class="container container-safe">
+  <view class="date-banner">
+    <view class="date-day">{{today}}</view>
+    <view class="date-tip">每天每个方案仅可打卡一次</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>选择方案</text></view>
+    <picker wx:if="{{plans.length}}" mode="selector" range="{{planNames}}" value="{{planIndex}}" bindchange="onPlanChange">
+      <view class="picker-row">
+        <text class="picker-value">{{selectedPlan.title || '请选择运动方案'}}</text>
+        <view class="arrow"></view>
+      </view>
+    </picker>
+    <view class="picker-row" wx:else>
+      <text class="picker-value">{{planTitle || '暂无可用方案'}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>运动时长</text></view>
+    <view class="stepper">
+      <view class="stepper-btn" bindtap="minus">−</view>
+      <input class="stepper-input" type="number" value="{{duration}}" bindinput="onDurationInput" />
+      <view class="stepper-btn" bindtap="plus">＋</view>
+      <text class="stepper-unit">分钟</text>
+    </view>
+    <view class="quick-row">
+      <view
+        class="quick-chip {{duration == item ? 'quick-active' : ''}}"
+        wx:for="{{quickDurations}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="pickDuration"
+      >{{item}} 分钟</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>运动感受</text></view>
+    <view class="feeling-row">
+      <view
+        class="feeling-chip {{feeling === item.value ? 'feeling-active' : ''}}"
+        wx:for="{{feelings}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="pickFeeling"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>今日内容</text>
+      <text class="more">{{content.length}}/255</text>
+    </view>
+    <textarea
+      class="textarea"
+      maxlength="255"
+      placeholder="例如：慢跑 3 公里，配速 6'30''，状态不错"
+      value="{{content}}"
+      bindinput="onContentInput"
+    ></textarea>
+  </view>
+
+  <button class="btn btn-primary btn-block" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">
+    完成打卡
+  </button>
+</view>

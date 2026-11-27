@@ -1,0 +1,10 @@
+{
+  "name": "fitness-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "学生体测成绩统计与运动指导系统 - 微信小程序端",
+  "dependencies": {
+    "echarts": "^5.3.3",
+    "echarts-for-weixin": "^1.0.2"
+  }
+}
